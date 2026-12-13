@@ -1,21 +1,21 @@
 {
   "_doc": "App Store Connect に API で入れる情報（.github/workflows/asc.yml の metadata が読む）。文字数：name・subtitle 30、keywords 100（カンマ区切り）、promotionalText 170、description 4000。カテゴリの ID は EDUCATION・PRODUCTIVITY・UTILITIES・LIFESTYLE・HEALTH_AND_FITNESS など。審査への提出と App プライバシーの申告は本人が行う。",
   "locale": "ja",
-  "name": "",
-  "subtitle": "",
-  "primaryCategory": "",
-  "secondaryCategory": "",
+  "name": "なべカーリング",
+  "subtitle": "具をすべらせて鍋のまんなかへ",
+  "primaryCategory": "GAMES",
+  "secondaryCategory": "ENTERTAINMENT",
   "supportUrl": "https://github.com/enludus-daily/app-20261213-hotpot-curling/issues",
   "privacyPolicyUrl": "https://github.com/enludus-daily/app-20261213-hotpot-curling/blob/main/PRIVACY.md",
-  "keywords": "",
-  "promotionalText": "",
-  "description": "",
-  "whatToTest": "",
+  "keywords": "カーリング,鍋,寄せ鍋,パズル,物理,すべらせる,はじく,氷,冬,料理,具,カジュアル",
+  "promotionalText": "氷の卓の奥の土鍋へ、白菜・豆腐・肉だんごをはじいてすべらせる。まんなかは煮えごろ、ふちはこげる。じゃまな具ははじき出して、注文どおりに盛りつけよう。",
+  "description": "氷を張った長い卓の手前から、鍋の具をはじいてすべらせ、奥の土鍋の中に止める物理パズルです。\n\n■ 遊び方\n・卓を上になぞると強く、横になぞると向きが変わる。「はじく」で投げる\n・右回り・左回りで、すべる具が曲がる向きが変わる\n・すべっている間に叩くと氷がみがかれて、少し伸びて曲がりにくくなる\n・1 皿に 8 つの具。鍋のまんなかは煮えごろ（3 点）、ふちはこげて減点、注文にない具はにごって減点\n・具どうしは当たってはじき合う。じゃまな具を鍋の外へはじき出す、手前に置いて壁にする\n\n■ 具ごとの手ざわり\n・豆腐は軽くてすぐ止まる、肉だんごは重くて押し出しが強い、えびはよく曲がる、ねぎはよくすべる、もちはねばって止まる\n・何を何投目に使うかが考えどころ\n\n■ 毎晩の楽しみ\n・今夜の一皿：日付で決まる 1 皿（同じ日は同じ鍋・同じ配り）。ずっと無料\n・続けた日数と、この 7 日の記録\n・集めた星・煮えごろの数\n\n■ 中身\n・30 皿（無料 10 皿）。鍋は皿ごとに遠く・小さくなり、氷の柱やじゃまな具が増える\n・どの皿も、星 3 つの投げ方があることを確かめてある\n\n■ Pro（買い切り）\n・皿 10 → 30\n・1 皿に 1 回、1 投もどせる\n・鍋の色 1 → 4（銅・白い土鍋・鉄のすき焼き鍋）\n\n広告・ログイン・データの収集はありません。記録はこの端末の中だけに保存します。",
+  "whatToTest": "ホームの「今夜の一皿をはじく」で 1 皿遊ぶ。卓をなぞって強さと向きを決め「はじく」、すべる間に「みがく」を連打、回転の向きの切り替え、注文がそろったら「盛りつけ」、結果の星と「次の皿」。じゃまな具のはじき出し（第 4 皿〜）、氷の柱（第 11 皿〜）。Pro の購入と復元（ホームの鍵のかかった皿・設定 > Pro について）、Pro の「1 投もどす」と鍋の色。",
   "en-US": {
-    "name": "",
-    "subtitle": "",
-    "keywords": "",
-    "promotionalText": "",
-    "description": ""
+    "name": "Hot Pot Curling",
+    "subtitle": "Slide it into the pot",
+    "keywords": "curling,hot pot,physics,puzzle,slide,flick,ice,winter,cooking,food,stew,casual",
+    "promotionalText": "Flick cabbage, tofu and meatballs down a sheet of ice into a clay pot. The center simmers, the rim burns. Knock out what doesn't belong and fill the order.",
+    "description": "A physics puzzle where you flick hot pot ingredients down a long sheet of ice and make them stop inside a clay pot at the far end.\n\nHOW TO PLAY\n- Drag up on the ice for power and sideways to aim, then tap Flick\n- Choose a right or left spin to change which way it curls\n- Tap while it slides to sweep the ice: it goes a little farther and curls less\n- Eight ingredients per dish. The center of the pot simmers perfectly for 3 points; the rim burns; anything off the order spoils the broth\n- Ingredients bump into each other. Knock strays out of the pot, or leave one short as a guard\n\nEVERY INGREDIENT FEELS DIFFERENT\n- Tofu is light and stops fast, meatballs are heavy and push hard, shrimp curl a lot, leeks glide far, mochi sticks\n- Choosing what to throw when is the whole game\n\nEVERY NIGHT\n- Tonight's Dish: one dish a day, the same pot and hand all day. Always free\n- Your streak and the last 7 days\n- Stars collected and perfect simmers\n\nINSIDE\n- 30 dishes (10 free). Pots get farther and smaller, with ice pillars and strays in the way\n- Every dish has been checked to have a three-star line\n\nPRO (ONE-TIME PURCHASE)\n- Dishes: 10 to 30\n- Undo one throw per dish\n- Pots: 1 to 4 (copper, white clay, iron sukiyaki pan)\n\nNo ads, no login, no data collection. Your records stay on this device."
   }
 }
