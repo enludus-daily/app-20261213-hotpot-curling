@@ -160,7 +160,8 @@ enum Art {
                                        startRadius: 0, endRadius: outer * 1.6))
         // 取っ手
         for side in [-1.0, 1.0] {
-            let h = CGRect(x: c.x + side * outer - (side < 0 ? 10 : 0) - (side > 0 ? 2 : -2), y: c.y - 7, width: 12, height: 14)
+            let hx: CGFloat = side < 0 ? c.x - outer - 10 : c.x + outer - 2
+            let h = CGRect(x: hx, y: c.y - 7, width: 12, height: 14)
             ctx.fill(Path(roundedRect: h, cornerRadius: 5), with: .color(style.body))
             ctx.stroke(Path(roundedRect: h, cornerRadius: 5), with: .color(style.high.opacity(0.7)), lineWidth: 1)
         }

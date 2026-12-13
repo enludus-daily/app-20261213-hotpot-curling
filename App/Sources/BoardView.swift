@@ -93,7 +93,7 @@ struct BoardView: View {
                 p.move(to: point(0, y, s)); p.addLine(to: point(Table.width, y, s))
             }, with: .color(Theme.iceLine.opacity(y == 110 ? 0.7 : 0.35)), lineWidth: y == 110 ? 2 : 1)
         }
-        let lp = point(Table.launch.x, Table.launch.y, s)
+        let lp = point(Table.launchPoint.x, Table.launchPoint.y, s)
         ctx.stroke(Path(ellipseIn: CGRect(x: lp.x - 26 * s, y: lp.y - 26 * s, width: 52 * s, height: 52 * s)),
                    with: .color(Theme.iceLine.opacity(0.6)), lineWidth: 1.5)
         // 卓のふち
@@ -108,7 +108,7 @@ struct BoardView: View {
         if model.phase == .aiming, let kind = model.selectedKind {
             let v = Table.throwVelocity(aim: model.aim, power: model.power)
             let len = (60 + 230 * model.power) / (v.vx * v.vx + v.vy * v.vy).squareRoot()
-            let end = point(Table.launch.x + v.vx * len, Table.launch.y + v.vy * len, s)
+            let end = point(Table.launchPoint.x + v.vx * len, Table.launchPoint.y + v.vy * len, s)
             ctx.stroke(Path { p in p.move(to: lp); p.addLine(to: end) },
                        with: .color(Theme.iceLine), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [2, 7]))
             let ang = atan2(end.y - lp.y, end.x - lp.x)

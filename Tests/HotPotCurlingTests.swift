@@ -62,9 +62,9 @@ struct PhysicsTests {
         t.stopAll()
         let burst = t.bodies.last!
         let full = throwOne(kind, aim: 0, power: 0.4, sweep: true).body!
-        let base = plain.y - Table.launch.y
-        let burstGain = (burst.y - Table.launch.y) / base - 1
-        let fullGain = (full.y - Table.launch.y) / base - 1
+        let base = plain.y - Table.launchPoint.y
+        let burstGain = (burst.y - Table.launchPoint.y) / base - 1
+        let fullGain = (full.y - Table.launchPoint.y) / base - 1
         #expect(burstGain > 0.05 && burstGain < 0.15, "連打 1.5 秒の伸び \(burstGain)")
         #expect(fullGain > burstGain && fullGain < 0.2, "ずっとみがいた伸び \(fullGain)")
     }
@@ -72,22 +72,22 @@ struct PhysicsTests {
     @Test func sweepingStraightensTheCurl() {
         let plain = throwOne(.shrimp, aim: 0, power: 0.4, spin: 1).body!
         let swept = throwOne(.shrimp, aim: 0, power: 0.4, spin: 1, sweep: true).body!
-        #expect(abs(swept.x - Table.launch.x) / (swept.y - Table.launch.y) < abs(plain.x - Table.launch.x) / (plain.y - Table.launch.y))
+        #expect(abs(swept.x - Table.launchPoint.x) / (swept.y - Table.launchPoint.y) < abs(plain.x - Table.launchPoint.x) / (plain.y - Table.launchPoint.y))
     }
 
     @Test func spinCurlsToItsSide() {
         let right = throwOne(.shrimp, aim: 0, power: 0.45, spin: 1).body!
         let left = throwOne(.shrimp, aim: 0, power: 0.45, spin: -1).body!
-        #expect(right.x > Table.launch.x + 40)
-        #expect(left.x < Table.launch.x - 40)
+        #expect(right.x > Table.launchPoint.x + 40)
+        #expect(left.x < Table.launchPoint.x - 40)
         // えびは豆腐よりずっと曲がる
         let tofu = throwOne(.tofu, aim: 0, power: 0.6, spin: 1).body!
-        #expect(abs(tofu.x - Table.launch.x) < abs(right.x - Table.launch.x) / 2)
+        #expect(abs(tofu.x - Table.launchPoint.x) < abs(right.x - Table.launchPoint.x) / 2)
     }
 
     /// 重い具は軽い具を押し出す。軽い具は重い具をあまり動かせない
     @Test func heavyPushesLight() {
-        let target = (x: Table.launch.x, y: 300.0)
+        let target = (x: Table.launchPoint.x, y: 300.0)
         let heavyHits = throwOne(.meatball, aim: 0, power: 0.6, on: [Body(kind: .tofu, x: target.x, y: target.y)]).table
         let lightHits = throwOne(.tofu, aim: 0, power: 0.6 * 1.0, on: [Body(kind: .meatball, x: target.x, y: target.y)]).table
         let tofuMoved = heavyHits.bodies.first.map { $0.alive ? $0.y - target.y : 1_000 } ?? 1_000

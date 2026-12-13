@@ -109,7 +109,7 @@ enum TableEvent: Equatable, Sendable {
 struct Table: Equatable, Sendable {
     static let width = 360.0
     static let height = 640.0
-    static let launch = (x: 180.0, y: 52.0)
+    static let launchPoint = (x: 180.0, y: 52.0)
     static let dt = 1.0 / 60.0
     static let curlForce = 14.0
     static let sweepFriction = 0.86
@@ -142,7 +142,7 @@ struct Table: Equatable, Sendable {
 
     /// 手前から 1 つ投げる。aim は -0.3〜0.3（右が +）、power は 0〜1、spin は -1 か +1
     mutating func launch(_ kind: Kind, aim: Double, power: Double, spin: Double) {
-        var b = Body(kind: kind, x: Self.launch.x, y: Self.launch.y)
+        var b = Body(kind: kind, x: Self.launchPoint.x, y: Self.launchPoint.y)
         let v = Self.throwVelocity(aim: max(-Self.aimRange, min(Self.aimRange, aim)), power: max(0, min(1, power)))
         b.vx = v.vx
         b.vy = v.vy
