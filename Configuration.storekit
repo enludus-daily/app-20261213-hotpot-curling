@@ -1,0 +1,21 @@
+{
+  "identifier" : "B3E1C0DE-0035-4BE1-A000-000000000035",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "480",
+      "familyShareable" : true,
+      "internalID" : "6743200035",
+      "localizations" : [
+        { "description" : "30 皿・1 投もどす・鍋の色 4", "displayName" : "なべカーリング Pro", "locale" : "ja" },
+        { "description" : "30 dishes, undo a throw, 4 pots", "displayName" : "Hot Pot Curling Pro", "locale" : "en_US" }
+      ],
+      "productID" : "com.enludus.daily.035.pro",
+      "referenceName" : "Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_failTransactionsEnabled" : false, "_locale" : "ja", "_storefront" : "JPN", "_storeKitErrors" : [] },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}
