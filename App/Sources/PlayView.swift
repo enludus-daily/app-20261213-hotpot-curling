@@ -96,6 +96,12 @@ struct PlayView: View {
 
     private var board: some View {
         BoardView(model: model)
+            .overlay {
+                if model.dish.id == 1 && model.throwCount == 0 && model.phase == .aiming && !app.options.calm {
+                    DragHint()
+                        .allowsHitTesting(false)
+                }
+            }
             .overlay(alignment: .top) {
                 if let toast {
                     ToastBadge(outcome: toast, run: model.centerRun)
@@ -387,5 +393,37 @@ struct HandTray: View {
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: model.hand)
         .disabled(model.phase != .aiming)
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// 第 1 皿の最初の 1 投だけ：指が卓を上になぞってみせる（動く見本）
+struct DragHint: View {
+    @State private var up = false
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Image(systemName: "hand.point.up.left.fill")
+                .font(.system(size: 34, weight: .bold))
+                .foregroundStyle(Theme.rice)
+                .shadow(color: .black.opacity(0.5), radius: 4, y: 2)
+                .offset(y: up ? -70 : 30)
+                .opacity(up ? 0.2 : 1)
+            Text("上になぞると強く、横になぞると向きが変わる")
+                .font(Theme.caption)
+                .foregroundStyle(Theme.rice)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(Theme.night.opacity(0.85)))
+        }
+        .frame(maxHeight: .infinity, alignment: .bottom)
+        .padding(.bottom, 40)
+        .task {
+            while !Task.isCancelled {
+                up = false
+                try? await Task.sleep(for: .milliseconds(250))
+                withAnimation(.easeInOut(duration: 1.1)) { up = true }
+                try? await Task.sleep(for: .milliseconds(1_500))
+            }
+        }
     }
 }
