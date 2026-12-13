@@ -8,6 +8,8 @@ struct BoardView: View {
     @State private var lastTick = 0
 
     var body: some View {
+        // Canvas の描画の中で読むだけでは描き直されないので、ここで読んで変化を見張る
+        let _ = (model.table, model.phase, model.aim, model.power, model.spin, model.selected, model.lastOutcome, model.isSweeping)
         GeometryReader { proxy in
             let scale = min(proxy.size.width / Table.width, proxy.size.height / Table.height)
             let size = CGSize(width: Table.width * scale, height: Table.height * scale)

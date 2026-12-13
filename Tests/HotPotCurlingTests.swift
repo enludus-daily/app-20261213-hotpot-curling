@@ -85,14 +85,22 @@ struct PhysicsTests {
         #expect(abs(tofu.x - Table.launchPoint.x) < abs(right.x - Table.launchPoint.x) / 2)
     }
 
-    /// 重い具は軽い具を押し出す。軽い具は重い具をあまり動かせない
+    /// 重い具は軽い具を押し出す。軽い具は重い具をあまり動かせない（同じ速さで当てて、当てられた側の速さを比べる）
     @Test func heavyPushesLight() {
-        let target = (x: Table.launchPoint.x, y: 300.0)
-        let heavyHits = throwOne(.meatball, aim: 0, power: 0.6, on: [Body(kind: .tofu, x: target.x, y: target.y)]).table
-        let lightHits = throwOne(.tofu, aim: 0, power: 0.6 * 1.0, on: [Body(kind: .meatball, x: target.x, y: target.y)]).table
-        let tofuMoved = heavyHits.bodies.first.map { $0.alive ? $0.y - target.y : 1_000 } ?? 1_000
-        let meatballMoved = lightHits.bodies.first.map { $0.y - target.y } ?? 0
-        #expect(tofuMoved > meatballMoved * 2, "豆腐 \(tofuMoved) / 肉だんご \(meatballMoved)")
+        func struckSpeed(_ hitter: Kind, _ target: Kind) -> Double {
+            var t = Table(bodies: [Body(kind: target, x: 180, y: 300)])
+            var b = Body(kind: hitter, x: 180, y: 260)
+            b.vy = 200
+            t.bodies.append(b)
+            for _ in 0..<60 {
+                let events = t.step(sweeping: false)
+                if events.contains(where: { if case .clack = $0 { true } else { false } }) { break }
+            }
+            return t.bodies[0].vy
+        }
+        let tofuFlies = struckSpeed(.meatball, .tofu)
+        let meatballBudges = struckSpeed(.tofu, .meatball)
+        #expect(tofuFlies > meatballBudges * 2, "豆腐 \(tofuFlies) / 肉だんご \(meatballBudges)")
     }
 
     /// 当たると運動量に応じてはじかれる（運動量はほぼ保たれる）
