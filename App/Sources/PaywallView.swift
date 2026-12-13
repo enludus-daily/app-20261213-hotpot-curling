@@ -202,5 +202,6 @@ struct SettingsView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .tint(Theme.broth)
     }
 }

@@ -93,7 +93,9 @@ struct OnboardingView: View {
                     .frame(maxWidth: 360, maxHeight: 340)
                 VStack(spacing: 10) {
                     Text(title)
-                        .font(Theme.title(32))
+                        .font(Theme.title(30))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                         .foregroundStyle(Theme.rice)
                         .multilineTextAlignment(.center)
                     Text(detail)

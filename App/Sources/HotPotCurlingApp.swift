@@ -17,6 +17,7 @@ struct HotPotCurlingApp: App {
                 .environment(app)
                 .environment(\.locale, app.options.japaneseScene ? Locale(identifier: "ja_JP") : Locale.current)
                 .preferredColorScheme(.dark)
+                .tint(Theme.broth)
         }
     }
 }
@@ -155,7 +156,7 @@ struct ScreenshotScene: View {
             let m = PlayModel(dish: dish)
             m.replay(Array(DemoShots.shots.prefix(2)))
             let s = DemoShots.shots[2]
-            m.freezeMidThrow(kind: s.kind, aim: s.aim, power: s.power, spin: s.spin, seconds: 2.2)
+            m.freezeMidThrow(kind: s.kind, aim: s.aim, power: s.power, spin: s.spin, seconds: 1.0)
             model = m
         case "result":
             let m = PlayModel(dish: dish)

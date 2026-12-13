@@ -18,7 +18,7 @@ final class PlayModel {
     var selected = 0
     /// 向き（-0.3〜0.3）と強さ（0〜1）、回転（-1 か +1）
     var aim = 0.0
-    var power = 0.42
+    var power = 0.5
     var spin = 1.0
     private(set) var phase: Phase = .aiming
     private(set) var tally: Tally
