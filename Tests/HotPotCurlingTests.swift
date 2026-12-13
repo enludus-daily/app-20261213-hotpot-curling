@@ -176,6 +176,7 @@ struct TensionTests {
     }
 }
 
+@MainActor
 struct SolutionTests {
     /// どの皿も星 3 つが取れる（自動の解き手が見つけた投げ方を、アプリの物理で投げ直す）
     @Test(arguments: 1...30)
@@ -355,9 +356,11 @@ struct ProgressTests {
         var t = Tally()
         t.points = 10
         t.centers = 2
-        #expect(p.record(dishID: 3, tally: t, stars: 2, day: 5, isDaily: false))
+        let first = p.record(dishID: 3, tally: t, stars: 2, day: 5, isDaily: false)
+        #expect(first)
         t.points = 6
-        #expect(!p.record(dishID: 3, tally: t, stars: 1, day: 5, isDaily: false))
+        let second = p.record(dishID: 3, tally: t, stars: 1, day: 5, isDaily: false)
+        #expect(!second)
         #expect(p.best[3] == DishRecord(stars: 2, points: 10))
         #expect(p.totalCenters == 4)
         #expect(p.dishesServed == 2)
