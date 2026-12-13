@@ -45,10 +45,11 @@ final class PlayModel {
 
     init(dish: Dish, undo: Int = 0) {
         self.dish = dish
-        table = dish.startTable()
+        let start = dish.startTable()
+        table = start
         hand = dish.hand
         undoLeft = undo
-        tally = Tally.of(table.bodies, pot: dish.pot, order: dish.order)
+        tally = Tally.of(start.bodies, pot: dish.pot, order: dish.order)
     }
 
     var selectedKind: Kind? { hand.indices.contains(selected) ? hand[selected] : nil }
