@@ -229,7 +229,8 @@ struct PlayView: View {
     }
 
     private func run() async {
-        guard model.phase == .sliding else { return }
+        // 撮影ではすべる途中の絵を止めたままにする
+        guard model.phase == .sliding, app.options.screenshotScene == nil else { return }
         var last = Date()
         while model.phase == .sliding && !Task.isCancelled {
             try? await Task.sleep(for: .milliseconds(16))
